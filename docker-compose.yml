@@ -14,3 +14,11 @@ services:
       interval: 1s
       timeout: 3s
       retries: 5
+
+  renovate-config-validator:
+    image: docker.io/renovate/renovate:44.261.2@sha256:1022cef9c87acb3a6fb6c00dd112cbcac2c86a2928975bc8949b8d5e9aba56b1
+    profiles: ['tools']
+    network_mode: none
+    volumes:
+      - ./renovate.json:/usr/src/app/renovate.json:ro
+    command: ['renovate-config-validator']

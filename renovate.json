@@ -20,7 +20,6 @@
   "prHourlyLimit": 0,
   "internalChecksFilter": "strict",
   "minimumReleaseAge": "3 days",
-  "postUpdateOptions": ["bunInstall"],
   "rangeStrategy": "bump",
   "packageRules": [
     {
