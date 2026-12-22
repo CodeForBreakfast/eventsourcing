@@ -89,8 +89,11 @@ const workspaceRanges = ({
   peerDependencies,
   optionalDependencies,
 }: PackageManifest) =>
-  [dependencies, peerDependencies, optionalDependencies]
-    .flatMap(Object.entries<string>)
+  [
+    ...Object.entries(dependencies),
+    ...Object.entries(peerDependencies),
+    ...Object.entries(optionalDependencies),
+  ]
     .filter(([, range]) => range.startsWith('workspace:'))
     .map(([name, range]) => `${name}@${range}`);
 
