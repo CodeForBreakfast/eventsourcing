@@ -71,7 +71,7 @@
     "@codeforbreakfast/eventsourcing-transport": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "26.6.5",
+    "@types/node": "26.6.12",
     "effect": "3.22.6",
     "typescript": "5.9.3",
     "eslint": "10.17.0"
