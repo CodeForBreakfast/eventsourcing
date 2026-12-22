@@ -1,6 +1,6 @@
 [tools]
 bun = "1.5.0"
-uv = "0.13.1"
+uv = "0.14.0"
 
 [env]
 _.path = ["./node_modules/.bin"]
