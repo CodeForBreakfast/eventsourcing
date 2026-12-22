@@ -28,7 +28,7 @@
         "eslint-plugin-functional": "10.0.1",
         "eslint-plugin-import": "2.32.0",
         "eslint-plugin-unused-imports": "4.4.1",
-        "fast-check": "4.10.2",
+        "fast-check": "4.11.1",
         "husky": "9.1.7",
         "knip": "6.41.0",
         "lint-staged": "17.6.0",
@@ -872,7 +872,7 @@
 
     "esutils": ["esutils@2.0.3", "", {}, "sha512-kVscqXk4OCp68SZ0dkgEKVi6/8ij300KBWTJq32P/dYeWTSwK41WyTxalN1eRmA5Z9UU/LX9D7FWSmV9SAYx6g=="],
 
-    "fast-check": ["fast-check@4.10.2", "", { "dependencies": { "pure-rand": "^8.0.0" } }, "sha512-iK2f+YrcmoeGqk6fA0ea2bptcu/itMIm4NfEozq6N25+aG6h7s5HZbB/k1aV7b5w5sFLMCbbtRUsTVR+BgC3xw=="],
+    "fast-check": ["fast-check@4.11.1", "", { "dependencies": { "pure-rand": "^8.0.0" } }, "sha512-Kj5b8mS4aSm19XLX0jMewF+uixh57G8Uw2kE5vhjXETUuJzAQ6r3j3c3intUplKjbw4q8nq9UkBHeSHw4gw5tA=="],
 
     "fast-deep-equal": ["fast-deep-equal@3.1.3", "", {}, "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q=="],
 
