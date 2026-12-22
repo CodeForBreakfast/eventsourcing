@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   postgres:
-    image: postgres:18.6-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -14,3 +14,11 @@ services:
       interval: 1s
       timeout: 3s
       retries: 5
+
+  renovate-config-validator:
+    image: docker.io/renovate/renovate:44.264.1@sha256:35777dd4aa87beee05ba64c7728a2c5e3c70687fdb654909710bac93c697efd1
+    profiles: ['tools']
+    network_mode: none
+    volumes:
+      - ./renovate.json:/usr/src/app/renovate.json:ro
+    command: ['renovate-config-validator']

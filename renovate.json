@@ -20,7 +20,6 @@
   "prHourlyLimit": 0,
   "internalChecksFilter": "strict",
   "minimumReleaseAge": "3 days",
-  "postUpdateOptions": ["bunInstall"],
   "rangeStrategy": "bump",
   "packageRules": [
     {
@@ -64,8 +63,10 @@
     }
   ],
   "prCreation": "immediate",
-  "dependencyDashboard": true,
-  "dependencyDashboardAutoclose": true,
+  "dependencyDashboard": {
+    "enabled": true,
+    "autoclose": true
+  },
   "vulnerabilityAlerts": {
     "enabled": true,
     "labels": ["security"]

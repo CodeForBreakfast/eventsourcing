@@ -3,6 +3,7 @@ import {
   Chunk,
   Duration,
   Effect,
+  Fiber,
   Layer,
   ParseResult,
   Schema,
@@ -250,6 +251,19 @@ const subscribeAllAppendBurstThenRunAtOnce = (streamId: EventStreamId) =>
     yield* appendBurstOneAtATime(eventstore, streamId);
     return yield* pipe(subscription, eventsOfStream(streamId), collectEverythingThatArrives);
   });
+
+const forkSubscriptionCollecting = (store: EventStore<FooEvent>, position: EventStreamPosition) =>
+  pipe(position, store.subscribe, Effect.flatMap(collectEverythingThatArrives), Effect.fork);
+
+const subscribeTwiceThenAppend =
+  (events: readonly FooEvent[], position: EventStreamPosition) => (store: EventStore<FooEvent>) =>
+    pipe(
+      [forkSubscriptionCollecting(store, position), forkSubscriptionCollecting(store, position)],
+      Effect.all,
+      Effect.tap(() => pipe(100, Duration.millis, Effect.sleep)),
+      Effect.tap(() => appendEventsToStream(events, position)(store)),
+      Effect.flatMap(Fiber.joinAll)
+    );
 
 export class FooEventStore extends Effect.Tag('FooEventStore')<
   FooEventStore,
@@ -670,6 +684,17 @@ export function runEventStoreTestSuite<E>(
         );
 
         expect(received).toEqual(burstEvents);
+      });
+
+      it('should deliver each event exactly once to each subscriber sharing one store', async () => {
+        const events = [{ bar: 'shared-store-event-1' }, { bar: 'shared-store-event-2' }];
+
+        const [subscriber1Events, subscriber2Events] = await runPromiseWithEventStore(
+          pipe(FooEventStore, Effect.flatMap(subscribeTwiceThenAppend(events, streamBeginning)))
+        );
+
+        expect(subscriber1Events).toEqual(events);
+        expect(subscriber2Events).toEqual(events);
       });
 
       it('should handle subscription to non-existent stream', async () => {

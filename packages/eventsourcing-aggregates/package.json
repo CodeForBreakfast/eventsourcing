@@ -69,12 +69,12 @@
     "type-fest": "5.10.0"
   },
   "devDependencies": {
-    "@types/node": "26.6.5",
+    "@types/node": "26.6.12",
     "@codeforbreakfast/bun-test-effect": "workspace:*",
     "@codeforbreakfast/eventsourcing-store-inmemory": "workspace:*",
-    "effect": "3.22.3",
+    "effect": "3.22.6",
     "typescript": "5.9.3",
-    "eslint": "10.13.0"
+    "eslint": "10.17.0"
   },
   "publishConfig": {
     "access": "public"
