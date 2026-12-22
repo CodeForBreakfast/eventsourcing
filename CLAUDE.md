@@ -29,6 +29,7 @@ Run every task through turbo:
 - `turbo all` runs the build, lint, tests and repository checks that CI runs. It must pass before a change is ready.
 - `turbo test --filter=<package>` runs one package's tests.
 - The PostgreSQL store's tests need the database from `docker-compose up -d`. The `TEST_PG_*` variables in `.mise.toml` point at it.
+- `bun run renovate:validate` checks `renovate.json` with Renovate's own validator. It needs Docker, and the first run pulls a large image.
 
 The `eslint-effect` lint rules and the Effect language service enforce the Effect conventions a change must follow. `bun install` patches the language service into TypeScript. Fix what they report rather than disabling them.
 

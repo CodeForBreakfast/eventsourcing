@@ -21,6 +21,7 @@
     "arch:check": "dependency-cruiser packages --validate",
     "deps:check": "knip --include dependencies,unlisted,binaries,unresolved",
     "code:check": "knip",
+    "renovate:validate": "docker compose --profile tools run --rm renovate-config-validator",
     "scripts:typecheck": "tsc --noEmit --project tsconfig.scripts.json",
     "scripts:lint": "eslint scripts",
     "release:validate:changesets": "bun scripts/validate-changesets.ts",
