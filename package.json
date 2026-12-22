@@ -71,7 +71,7 @@
     "lint-staged": "17.7.0",
     "npm": "12.2.3",
     "only-allow": "1.2.2",
-    "prettier": "3.9.10",
+    "prettier": "3.10.3",
     "turbo": "2.11.17",
     "typescript": "5.9.3"
   }
