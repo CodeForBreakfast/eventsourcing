@@ -13,6 +13,8 @@
         "//#arch:check",
         "//#deps:check",
         "//#release:validate",
+        "//#release:validate:tarballs",
+        "//#scripts:test",
         "validate:docs"
       ]
     },
@@ -168,6 +170,18 @@
       "cache": true,
       "env": ["GITHUB_BASE_REF", "GITHUB_HEAD_REF"]
     },
+    "//#release:validate:tarballs": {
+      "dependsOn": [],
+      "outputs": [],
+      "inputs": [
+        "packages/*/package.json",
+        "scripts/validate-tarballs.ts",
+        "scripts/package-tarballs.ts",
+        "package.json",
+        "bun.lock"
+      ],
+      "cache": true
+    },
     "//#release:auto-changeset": {
       "dependsOn": [],
       "outputs": [".changeset/*.md"],
@@ -184,6 +198,12 @@
       "dependsOn": ["//#scripts:typecheck"],
       "outputs": [],
       "inputs": ["scripts/**/*.ts", "eslint.config.mjs", "package.json", "bun.lock"],
+      "cache": true
+    },
+    "//#scripts:test": {
+      "dependsOn": [],
+      "outputs": [],
+      "inputs": ["scripts/**/*.ts", "package.json", "bun.lock"],
       "cache": true
     },
     "validate:docs": {
