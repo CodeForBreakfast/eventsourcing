@@ -82,8 +82,8 @@
       "name": "@codeforbreakfast/eventsourcing-aggregates",
       "version": "0.9.4",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-commands": "workspace:*",
-        "@codeforbreakfast/eventsourcing-store": "workspace:*",
+        "@codeforbreakfast/eventsourcing-commands": "workspace:^",
+        "@codeforbreakfast/eventsourcing-store": "workspace:^",
         "type-fest": "5.10.0",
       },
       "devDependencies": {
@@ -102,7 +102,7 @@
       "name": "@codeforbreakfast/eventsourcing-commands",
       "version": "0.4.9",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-store": "workspace:*",
+        "@codeforbreakfast/eventsourcing-store": "workspace:^",
         "type-fest": "5.10.0",
       },
       "devDependencies": {
@@ -120,7 +120,7 @@
       "name": "@codeforbreakfast/eventsourcing-projections",
       "version": "0.5.14",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-store": "workspace:*",
+        "@codeforbreakfast/eventsourcing-store": "workspace:^",
         "type-fest": "5.10.0",
       },
       "devDependencies": {
@@ -137,9 +137,9 @@
       "name": "@codeforbreakfast/eventsourcing-protocol",
       "version": "0.4.9",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-commands": "workspace:*",
-        "@codeforbreakfast/eventsourcing-store": "workspace:*",
-        "@codeforbreakfast/eventsourcing-transport": "workspace:*",
+        "@codeforbreakfast/eventsourcing-commands": "workspace:^",
+        "@codeforbreakfast/eventsourcing-store": "workspace:^",
+        "@codeforbreakfast/eventsourcing-transport": "workspace:^",
         "type-fest": "5.10.0",
       },
       "devDependencies": {
@@ -158,7 +158,7 @@
       "name": "@codeforbreakfast/eventsourcing-server",
       "version": "0.2.3",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-store": "workspace:*",
+        "@codeforbreakfast/eventsourcing-store": "workspace:^",
       },
       "devDependencies": {
         "@codeforbreakfast/bun-test-effect": "workspace:*",
@@ -195,7 +195,7 @@
       "name": "@codeforbreakfast/eventsourcing-store-filesystem",
       "version": "0.2.7",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-store": "workspace:*",
+        "@codeforbreakfast/eventsourcing-store": "workspace:^",
       },
       "devDependencies": {
         "@codeforbreakfast/bun-test-effect": "workspace:*",
@@ -215,7 +215,7 @@
       "name": "@codeforbreakfast/eventsourcing-store-inmemory",
       "version": "0.2.14",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-store": "workspace:*",
+        "@codeforbreakfast/eventsourcing-store": "workspace:^",
       },
       "devDependencies": {
         "@codeforbreakfast/bun-test-effect": "workspace:*",
@@ -234,7 +234,7 @@
       "name": "@codeforbreakfast/eventsourcing-store-postgres",
       "version": "0.6.14",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-store": "workspace:*",
+        "@codeforbreakfast/eventsourcing-store": "workspace:^",
         "@effect/experimental": "0.61.1",
         "@effect/sql": "0.52.1",
         "@effect/sql-pg": "0.53.1",
@@ -258,8 +258,8 @@
       "name": "@codeforbreakfast/eventsourcing-testing-contracts",
       "version": "0.3.12",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-store": "workspace:*",
-        "@codeforbreakfast/eventsourcing-transport": "workspace:*",
+        "@codeforbreakfast/eventsourcing-store": "workspace:^",
+        "@codeforbreakfast/eventsourcing-transport": "workspace:^",
       },
       "devDependencies": {
         "@codeforbreakfast/bun-test-effect": "workspace:*",
@@ -292,7 +292,7 @@
       "name": "@codeforbreakfast/eventsourcing-transport-inmemory",
       "version": "0.3.12",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-transport": "workspace:*",
+        "@codeforbreakfast/eventsourcing-transport": "workspace:^",
         "type-fest": "5.10.0",
       },
       "devDependencies": {
@@ -311,7 +311,7 @@
       "name": "@codeforbreakfast/eventsourcing-transport-websocket",
       "version": "0.5.7",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-transport": "workspace:*",
+        "@codeforbreakfast/eventsourcing-transport": "workspace:^",
         "@effect/platform": "0.97.2",
         "type-fest": "5.10.0",
       },
@@ -332,9 +332,9 @@
       "name": "@codeforbreakfast/eventsourcing-websocket",
       "version": "0.3.17",
       "dependencies": {
-        "@codeforbreakfast/eventsourcing-protocol": "workspace:*",
-        "@codeforbreakfast/eventsourcing-transport": "workspace:*",
-        "@codeforbreakfast/eventsourcing-transport-websocket": "workspace:*",
+        "@codeforbreakfast/eventsourcing-protocol": "workspace:^",
+        "@codeforbreakfast/eventsourcing-transport": "workspace:^",
+        "@codeforbreakfast/eventsourcing-transport-websocket": "workspace:^",
       },
       "devDependencies": {
         "@types/node": "26.6.12",

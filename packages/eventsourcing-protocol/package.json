@@ -68,9 +68,9 @@
     "effect": "^3.17.0"
   },
   "dependencies": {
-    "@codeforbreakfast/eventsourcing-commands": "workspace:*",
-    "@codeforbreakfast/eventsourcing-store": "workspace:*",
-    "@codeforbreakfast/eventsourcing-transport": "workspace:*",
+    "@codeforbreakfast/eventsourcing-commands": "workspace:^",
+    "@codeforbreakfast/eventsourcing-store": "workspace:^",
+    "@codeforbreakfast/eventsourcing-transport": "workspace:^",
     "type-fest": "5.10.0"
   },
   "devDependencies": {

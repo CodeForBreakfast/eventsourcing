@@ -66,9 +66,9 @@
     "effect": "^3.17.0"
   },
   "dependencies": {
-    "@codeforbreakfast/eventsourcing-transport-websocket": "workspace:*",
-    "@codeforbreakfast/eventsourcing-protocol": "workspace:*",
-    "@codeforbreakfast/eventsourcing-transport": "workspace:*"
+    "@codeforbreakfast/eventsourcing-transport-websocket": "workspace:^",
+    "@codeforbreakfast/eventsourcing-protocol": "workspace:^",
+    "@codeforbreakfast/eventsourcing-transport": "workspace:^"
   },
   "devDependencies": {
     "@types/node": "26.6.12",

@@ -66,7 +66,7 @@
     "@effect/platform": ">=0.90.0 <1.0.0"
   },
   "dependencies": {
-    "@codeforbreakfast/eventsourcing-store": "workspace:*",
+    "@codeforbreakfast/eventsourcing-store": "workspace:^",
     "@effect/experimental": "0.61.1",
     "@effect/sql": "0.52.1",
     "@effect/sql-pg": "0.53.1",

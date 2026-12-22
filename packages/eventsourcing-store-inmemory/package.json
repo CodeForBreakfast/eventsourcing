@@ -63,7 +63,7 @@
     "@effect/platform": ">=0.90.0 <1.0.0"
   },
   "dependencies": {
-    "@codeforbreakfast/eventsourcing-store": "workspace:*"
+    "@codeforbreakfast/eventsourcing-store": "workspace:^"
   },
   "devDependencies": {
     "@codeforbreakfast/bun-test-effect": "workspace:*",

@@ -62,7 +62,7 @@
     "effect": "^3.17.0"
   },
   "dependencies": {
-    "@codeforbreakfast/eventsourcing-transport": "workspace:*",
+    "@codeforbreakfast/eventsourcing-transport": "workspace:^",
     "@effect/platform": "0.97.2",
     "type-fest": "5.10.0"
   },
