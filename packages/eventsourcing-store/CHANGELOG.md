@@ -1,5 +1,29 @@
 # @codeforbreakfast/eventsourcing-store
 
+## 0.9.4
+
+### Patch Changes
+
+- [#394](https://github.com/CodeForBreakfast/eventsourcing/pull/394) [`f982c43`](https://github.com/CodeForBreakfast/eventsourcing/commit/f982c433a106b9b6fc12cb625dc9223dabf8e537) Thanks [@GraemeF](https://github.com/GraemeF)! - Include the MIT licence text in each published package. The packages already declared MIT, but shipped without the licence file.
+
+- [#449](https://github.com/CodeForBreakfast/eventsourcing/pull/449) [`42621e4`](https://github.com/CodeForBreakfast/eventsourcing/commit/42621e494b692347ecf20e19405f2a16aaea6e53) Thanks [@GraemeF](https://github.com/GraemeF)! - Fix duplicate events in the PostgreSQL store when one store has several subscribers. Each `subscribe` call on a stream used to start another LISTEN on that stream's channel, so with two subscribers every event reached each of them twice. Each subscriber now receives each event once, however many subscribe to the same stream. Subscribers on one channel share a single LISTEN, which ends when the last of them ends.
+
+  This also fixes `subscribeAll` on a store whose first `subscribeAll` caller had finished. That caller's LISTEN ended with it, and every later `subscribeAll` on the store silently received nothing.
+
+  `runEventStoreTestSuite` gains a test that subscribes twice to one stream on one store and checks each subscriber gets each event exactly once. An adapter that delivers an event more than once to a subscriber now fails the suite.
+
+- [#450](https://github.com/CodeForBreakfast/eventsourcing/pull/450) [`6abbc83`](https://github.com/CodeForBreakfast/eventsourcing/commit/6abbc8395da0eb16d86095e6cd4ed834402f79e2) Thanks [@GraemeF](https://github.com/GraemeF)! - `runEventStoreTestSuite` now checks that `subscribe` and `subscribeAll` deliver every event appended after the call returns, exactly once and in order, even when the returned stream starts running later. A store that subscribes to its live feed only when the stream runs will now fail these tests.
+
+  The suite also checks that when one of two subscribers on a store closes, the other still receives each event exactly once, for both `subscribe` and `subscribeAll`.
+
+- [#398](https://github.com/CodeForBreakfast/eventsourcing/pull/398) [`e476aa7`](https://github.com/CodeForBreakfast/eventsourcing/commit/e476aa7336f3836ab9ad5c8d4ecb7cd891e8f613) Thanks [@GraemeF](https://github.com/GraemeF)! - These packages now depend on `type-fest` 5.10.0 instead of 5.2.0. If your project also depends on `type-fest` 5.x, your package manager can share one copy. There is nothing to change on your side.
+
+- [#433](https://github.com/CodeForBreakfast/eventsourcing/pull/433) [`80342db`](https://github.com/CodeForBreakfast/eventsourcing/commit/80342dbee932e386211edf0d6a9f1f5dfb11f1e9) Thanks [@renovate](https://github.com/apps/renovate)! - Internal tidy-up for typescript-eslint 8.71.2, which now reports a schema constant that is only ever used for its type. The shared event store test suite and the command processing example declare their event types directly instead. Nothing you import changes.
+
+- [#389](https://github.com/CodeForBreakfast/eventsourcing/pull/389) [`12e788d`](https://github.com/CodeForBreakfast/eventsourcing/commit/12e788d7b7820a7e70fc8781dccb955fca84c271) Thanks [@GraemeF](https://github.com/GraemeF)! - Widen `@effect/platform` peer dependency range from explicit minor versions to `>=0.90.0 <1.0.0`.
+
+  This makes the packages more consumer-friendly by automatically supporting new Effect platform releases without requiring a library update, while still maintaining compatibility with versions 0.90.0 and above.
+
 ## 0.9.3
 
 ### Patch Changes

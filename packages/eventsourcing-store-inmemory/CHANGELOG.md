@@ -1,5 +1,45 @@
 # @codeforbreakfast/eventsourcing-store-inmemory
 
+## 0.2.15
+
+### Patch Changes
+
+- [#394](https://github.com/CodeForBreakfast/eventsourcing/pull/394) [`f982c43`](https://github.com/CodeForBreakfast/eventsourcing/commit/f982c433a106b9b6fc12cb625dc9223dabf8e537) Thanks [@GraemeF](https://github.com/GraemeF)! - Include the MIT licence text in each published package. The packages already declared MIT, but shipped without the licence file.
+
+- Updated dependencies:
+
+  - Updated `@codeforbreakfast/eventsourcing-store` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-commands
+  - Updated `@codeforbreakfast/eventsourcing-commands` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-aggregates
+  - Updated `@codeforbreakfast/eventsourcing-store` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-aggregates
+  - Updated `@codeforbreakfast/eventsourcing-transport-websocket` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-websocket
+  - Updated `@codeforbreakfast/eventsourcing-protocol` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-websocket
+  - Updated `@codeforbreakfast/eventsourcing-transport` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-websocket
+  - Updated `@codeforbreakfast/eventsourcing-store` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-testing-contracts
+  - Updated `@codeforbreakfast/eventsourcing-transport` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-testing-contracts
+  - Updated `@codeforbreakfast/eventsourcing-commands` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-protocol
+  - Updated `@codeforbreakfast/eventsourcing-store` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-protocol
+  - Updated `@codeforbreakfast/eventsourcing-transport` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-protocol
+  - Updated `@codeforbreakfast/eventsourcing-transport` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-transport-inmemory
+  - Updated `@codeforbreakfast/eventsourcing-store` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-store-inmemory
+  - Updated `@codeforbreakfast/eventsourcing-store` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-projections
+  - Updated `@codeforbreakfast/eventsourcing-store` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-store-postgres
+  - Updated `@codeforbreakfast/eventsourcing-transport` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-transport-websocket
+  - Updated `@codeforbreakfast/eventsourcing-store` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-store-filesystem
+  - Updated `@codeforbreakfast/eventsourcing-store` from workspace:* to workspace:^ in @codeforbreakfast/eventsourcing-server
+
+- [#420](https://github.com/CodeForBreakfast/eventsourcing/pull/420) [`ead2ca2`](https://github.com/CodeForBreakfast/eventsourcing/commit/ead2ca275ab1279137aca342211afa2e09236a90) Thanks [@GraemeF](https://github.com/GraemeF)! - Fix lost events on new subscriptions. An event appended after `subscribe` or `subscribeAll` returned, but before the returned stream started running, never reached the subscriber. A subscription now delivers every event appended after the call returns, whenever you start running its stream.
+
+  `InMemoryStore.get`, `getAll` and `getAllLiveOnly` get the same fix.
+
+- [#482](https://github.com/CodeForBreakfast/eventsourcing/pull/482) [`9bda0aa`](https://github.com/CodeForBreakfast/eventsourcing/commit/9bda0aa10dd14c841bd251a894a54b110f464002) Thanks [@GraemeF](https://github.com/GraemeF)! - The package installs with npm again. Earlier releases depended on their sibling `@codeforbreakfast` packages through `workspace:*`, a range npm cannot resolve, so `npm install` failed. The package now depends on each sibling by version, such as `^0.9.3`.
+
+- [#389](https://github.com/CodeForBreakfast/eventsourcing/pull/389) [`12e788d`](https://github.com/CodeForBreakfast/eventsourcing/commit/12e788d7b7820a7e70fc8781dccb955fca84c271) Thanks [@GraemeF](https://github.com/GraemeF)! - Widen `@effect/platform` peer dependency range from explicit minor versions to `>=0.90.0 <1.0.0`.
+
+  This makes the packages more consumer-friendly by automatically supporting new Effect platform releases without requiring a library update, while still maintaining compatibility with versions 0.90.0 and above.
+
+- Updated dependencies [[`f982c43`](https://github.com/CodeForBreakfast/eventsourcing/commit/f982c433a106b9b6fc12cb625dc9223dabf8e537), [`42621e4`](https://github.com/CodeForBreakfast/eventsourcing/commit/42621e494b692347ecf20e19405f2a16aaea6e53), [`6abbc83`](https://github.com/CodeForBreakfast/eventsourcing/commit/6abbc8395da0eb16d86095e6cd4ed834402f79e2), [`e476aa7`](https://github.com/CodeForBreakfast/eventsourcing/commit/e476aa7336f3836ab9ad5c8d4ecb7cd891e8f613), [`80342db`](https://github.com/CodeForBreakfast/eventsourcing/commit/80342dbee932e386211edf0d6a9f1f5dfb11f1e9), [`12e788d`](https://github.com/CodeForBreakfast/eventsourcing/commit/12e788d7b7820a7e70fc8781dccb955fca84c271)]:
+  - @codeforbreakfast/eventsourcing-store@0.9.4
+
 ## 0.2.14
 
 ### Patch Changes
