@@ -64,7 +64,7 @@
   "dependencies": {
     "@codeforbreakfast/eventsourcing-transport": "workspace:^",
     "@effect/platform": "0.97.2",
-    "type-fest": "5.10.0"
+    "type-fest": "6.0.3"
   },
   "devDependencies": {
     "@codeforbreakfast/bun-test-effect": "workspace:*",

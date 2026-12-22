@@ -71,7 +71,7 @@
     "@codeforbreakfast/eventsourcing-commands": "workspace:^",
     "@codeforbreakfast/eventsourcing-store": "workspace:^",
     "@codeforbreakfast/eventsourcing-transport": "workspace:^",
-    "type-fest": "5.10.0"
+    "type-fest": "6.0.3"
   },
   "devDependencies": {
     "@codeforbreakfast/bun-test-effect": "workspace:*",

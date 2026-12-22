@@ -70,7 +70,7 @@
     "@effect/experimental": "0.61.1",
     "@effect/sql": "0.52.1",
     "@effect/sql-pg": "0.53.1",
-    "type-fest": "5.10.0"
+    "type-fest": "6.0.3"
   },
   "devDependencies": {
     "@codeforbreakfast/bun-test-effect": "workspace:*",
