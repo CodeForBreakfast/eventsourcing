@@ -72,7 +72,6 @@ const packPlanned = (root: string, outputDir: string) => (plan: PublishPlan) => 
     Effect.andThen((workspace) =>
       packPackages(
         workspace.filter(({ manifest }) => planned.has(manifest.name)),
-        workspace,
         outputDir
       )
     )

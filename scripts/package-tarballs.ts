@@ -35,7 +35,7 @@ class PackFailed extends Data.TaggedError('PackFailed')<{
   readonly packageName: string;
 }> {
   override get message() {
-    return `npm pack failed for ${this.packageName}`;
+    return `bun pm pack failed for ${this.packageName}`;
   }
 }
 
@@ -49,16 +49,10 @@ export const tarballName = ({
   readonly version: string;
 }) => `${name.replace(/^@/, '').replace('/', '-')}-${version}.tgz`;
 
-const readFile = (file: string) =>
-  pipe(
-    FileSystem.FileSystem,
-    Effect.andThen((fs) => fs.readFileString(file))
-  );
-
 const readWorkspacePackage = (directory: string) =>
   pipe(
-    `${directory}/package.json`,
-    readFile,
+    FileSystem.FileSystem,
+    Effect.andThen((fs) => fs.readFileString(`${directory}/package.json`)),
     Effect.andThen(decodeManifest),
     Effect.map((manifest): WorkspacePackage => ({ directory, manifest }))
   );
@@ -78,60 +72,15 @@ export const readWorkspacePackages = (packagesDir: string) =>
     Effect.andThen(Effect.forEach(readWorkspacePackage))
   );
 
-const withSiblingVersions = (workspace: ReadonlyArray<WorkspacePackage>) => {
-  const versions = new Map(workspace.map(({ manifest }) => [manifest.name, manifest.version]));
-  return (manifestJson: string) =>
-    JSON.stringify(
-      JSON.parse(manifestJson, (key, value) =>
-        value === 'workspace:*' && versions.has(key) ? `^${versions.get(key)}` : value
-      ),
-      null,
-      2
-    );
-};
-
-const copyPackageFiles = (from: string) => (to: string) =>
+const runPack = ({ directory, manifest }: WorkspacePackage, outputDir: string) =>
   pipe(
-    FileSystem.FileSystem,
-    Effect.tap((fs) =>
-      Effect.andThen(
-        fs.readDirectory(from),
-        Effect.forEach((entry) =>
-          entry === 'node_modules' ? Effect.void : fs.copy(`${from}/${entry}`, `${to}/${entry}`)
-        )
-      )
-    )
-  );
-
-const resolveSiblingRanges = (workspace: ReadonlyArray<WorkspacePackage>, manifestPath: string) =>
-  pipe(
-    manifestPath,
-    readFile,
-    Effect.map(withSiblingVersions(workspace)),
-    Effect.andThen((manifestJson) =>
-      Effect.andThen(FileSystem.FileSystem, (fs) => fs.writeFileString(manifestPath, manifestJson))
-    )
-  );
-
-const stageForPublishing = (
-  workspace: ReadonlyArray<WorkspacePackage>,
-  { directory }: WorkspacePackage
-) =>
-  pipe(
-    FileSystem.FileSystem,
-    Effect.andThen((fs) => fs.makeTempDirectoryScoped()),
-    Effect.tap(copyPackageFiles(directory)),
-    Effect.tap((staged) => resolveSiblingRanges(workspace, `${staged}/package.json`))
-  );
-
-const runNpmPack = (packageName: string, outputDir: string) => (staged: string) =>
-  pipe(
-    Command.make('npm', 'pack', staged, '--pack-destination', outputDir, '--loglevel=error'),
+    Command.make('bun', 'pm', 'pack', '--quiet', '--destination', outputDir),
+    Command.workingDirectory(directory),
     Command.stderr('inherit'),
     Command.exitCode,
     Effect.filterOrFail(
       (exitCode) => exitCode === 0,
-      () => new PackFailed({ packageName })
+      () => new PackFailed({ packageName: manifest.name })
     )
   );
 
@@ -145,7 +94,7 @@ const workspaceRanges = ({
     .filter(([, range]) => range.startsWith('workspace:'))
     .map(([name, range]) => `${name}@${range}`);
 
-const refuseWorkspaceRanges = (packageName: string, tarball: string) =>
+export const refuseWorkspaceRanges = (packageName: string, tarball: string) =>
   pipe(
     Command.make('tar', '-xzOf', tarball, 'package/package.json'),
     Command.string,
@@ -157,19 +106,11 @@ const refuseWorkspaceRanges = (packageName: string, tarball: string) =>
     )
   );
 
-const packPackage =
-  (workspace: ReadonlyArray<WorkspacePackage>, outputDir: string) => (pkg: WorkspacePackage) =>
-    pipe(
-      stageForPublishing(workspace, pkg),
-      Effect.andThen(runNpmPack(pkg.manifest.name, outputDir)),
-      Effect.andThen(() =>
-        refuseWorkspaceRanges(pkg.manifest.name, `${outputDir}/${tarballName(pkg.manifest)}`)
-      ),
-      Effect.scoped
-    );
+const packPackage = (outputDir: string) => (pkg: WorkspacePackage) =>
+  Effect.andThen(
+    runPack(pkg, outputDir),
+    refuseWorkspaceRanges(pkg.manifest.name, `${outputDir}/${tarballName(pkg.manifest)}`)
+  );
 
-export const packPackages = (
-  packages: ReadonlyArray<WorkspacePackage>,
-  workspace: ReadonlyArray<WorkspacePackage>,
-  outputDir: string
-) => Effect.forEach(packages, packPackage(workspace, outputDir), { concurrency: 4, discard: true });
+export const packPackages = (packages: ReadonlyArray<WorkspacePackage>, outputDir: string) =>
+  Effect.forEach(packages, packPackage(outputDir), { concurrency: 4, discard: true });

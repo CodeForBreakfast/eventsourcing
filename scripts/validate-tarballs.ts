@@ -12,7 +12,6 @@ const packPublicPackages = (packagesDir: string) => (outputDir: string) =>
     Effect.andThen((workspace) =>
       packPackages(
         workspace.filter(({ manifest }) => !manifest.private),
-        workspace,
         outputDir
       )
     )

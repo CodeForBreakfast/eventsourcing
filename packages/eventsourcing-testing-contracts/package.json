@@ -66,8 +66,8 @@
     "effect": "^3.17.0"
   },
   "dependencies": {
-    "@codeforbreakfast/eventsourcing-store": "workspace:*",
-    "@codeforbreakfast/eventsourcing-transport": "workspace:*"
+    "@codeforbreakfast/eventsourcing-store": "workspace:^",
+    "@codeforbreakfast/eventsourcing-transport": "workspace:^"
   },
   "devDependencies": {
     "@codeforbreakfast/bun-test-effect": "workspace:*",

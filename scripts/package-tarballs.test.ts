@@ -2,9 +2,7 @@ import { assertEqual, describe, it } from '@codeforbreakfast/bun-test-effect';
 import { Command, FileSystem } from '@effect/platform';
 import { BunContext } from '@effect/platform-bun';
 import { Effect, Schema, pipe } from 'effect';
-import { packPackages, readWorkspacePackages } from './package-tarballs';
-
-type Ranges = Readonly<Record<string, string>>;
+import { packPackages, readWorkspacePackages, refuseWorkspaceRanges } from './package-tarballs';
 
 const parseManifest = Schema.decodeUnknown(
   Schema.parseJson(Schema.Record({ key: Schema.String, value: Schema.Unknown }))
@@ -19,10 +17,22 @@ const writePackage = (root: string, directory: string, manifest: object) =>
     )
   );
 
+const writeWorkspaceRoot = (root: string) =>
+  pipe(
+    FileSystem.FileSystem,
+    Effect.andThen((fs) =>
+      fs.writeFileString(
+        `${root}/package.json`,
+        JSON.stringify({ name: 'example', private: true, workspaces: ['packages/*'] })
+      )
+    )
+  );
+
 const createWorkspace = (dependent: object) =>
   pipe(
     FileSystem.FileSystem,
     Effect.andThen((fs) => fs.makeTempDirectoryScoped()),
+    Effect.tap(writeWorkspaceRoot),
     Effect.tap((root) => writePackage(root, 'store', { name: '@example/store', version: '1.4.0' })),
     Effect.tap((root) =>
       writePackage(root, 'dependent', {
@@ -37,7 +47,7 @@ const packWorkspace = (root: string) =>
   pipe(
     `${root}/packages`,
     readWorkspacePackages,
-    Effect.andThen((packages) => packPackages(packages, packages, root))
+    Effect.andThen((packages) => packPackages(packages, root))
   );
 
 const packedManifest = (root: string) =>
@@ -47,16 +57,9 @@ const packedManifest = (root: string) =>
     Effect.andThen(parseManifest)
   );
 
-const sourceManifest = (root: string) =>
-  pipe(
-    FileSystem.FileSystem,
-    Effect.andThen((fs) => fs.readFileString(`${root}/packages/dependent/package.json`)),
-    Effect.andThen(parseManifest)
-  );
-
 const carriesSiblingVersion = (field: string) => () =>
   pipe(
-    { [field]: { '@example/store': 'workspace:*', effect: '^3.17.0' } },
+    { [field]: { '@example/store': 'workspace:^', effect: '^3.17.0' } },
     createWorkspace,
     Effect.tap(packWorkspace),
     Effect.andThen(packedManifest),
@@ -65,16 +68,26 @@ const carriesSiblingVersion = (field: string) => () =>
     Effect.provide(BunContext.layer)
   );
 
-const isRefused = (dependencies: Ranges, offendingRange: string) => () =>
+const packWithNpm = (root: string) =>
   pipe(
-    { dependencies },
+    Command.make('npm', 'pack', '--silent', '--pack-destination', root),
+    Command.workingDirectory(`${root}/packages/dependent`),
+    Command.string
+  );
+
+const isRefusedWhenPackedByNpm = (field: string) => () =>
+  pipe(
+    { [field]: { '@example/store': 'workspace:^' } },
     createWorkspace,
-    Effect.andThen(packWorkspace),
+    Effect.tap(packWithNpm),
+    Effect.andThen((root) =>
+      refuseWorkspaceRanges('@example/dependent', `${root}/example-dependent-0.2.0.tgz`)
+    ),
     Effect.flip,
     Effect.map(({ message }) => message),
     Effect.andThen(
       assertEqual(
-        `@example/dependent would be published with ranges npm cannot resolve: ${offendingRange}`
+        '@example/dependent would be published with ranges npm cannot resolve: @example/store@workspace:^'
       )
     ),
     Effect.provide(BunContext.layer)
@@ -96,25 +109,18 @@ describe('package tarballs', () => {
     carriesSiblingVersion('optionalDependencies')
   );
 
-  it.scoped('leave the workspace manifest resolving siblings locally', () =>
-    pipe(
-      { dependencies: { '@example/store': 'workspace:*' } },
-      createWorkspace,
-      Effect.tap(packWorkspace),
-      Effect.andThen(sourceManifest),
-      Effect.map(({ dependencies }) => JSON.stringify(dependencies)),
-      Effect.andThen(assertEqual('{"@example/store":"workspace:*"}')),
-      Effect.provide(BunContext.layer)
-    )
+  it.scoped(
+    'are refused when a workspace range is left in dependencies',
+    isRefusedWhenPackedByNpm('dependencies')
   );
 
   it.scoped(
-    'are refused when they depend on a sibling the workspace lacks',
-    isRefused({ '@example/missing': 'workspace:*' }, '@example/missing@workspace:*')
+    'are refused when a workspace range is left in peerDependencies',
+    isRefusedWhenPackedByNpm('peerDependencies')
   );
 
   it.scoped(
-    'are refused when they carry a workspace range that is not resolved',
-    isRefused({ '@example/store': 'workspace:~' }, '@example/store@workspace:~')
+    'are refused when a workspace range is left in optionalDependencies',
+    isRefusedWhenPackedByNpm('optionalDependencies')
   );
 });
