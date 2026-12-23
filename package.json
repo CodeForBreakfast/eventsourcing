@@ -59,6 +59,7 @@
     "@types/bun": "1.5.0",
     "@typescript-eslint/eslint-plugin": "8.76.0",
     "@typescript-eslint/parser": "8.76.0",
+    "bun": "1.5.0",
     "dependency-cruiser": "18.9.1",
     "effect": "3.22.6",
     "eslint": "10.17.0",

@@ -1,20 +1,20 @@
 ---
 allowed-tools: Bash(git status:*), Bash(git branch:*), Bash(git checkout:*), Bash(git add:*), Bash(git commit:*), Bash(cd:*), Bash(pwd:*), Bash(turbo:*)
-description: Iteratively fix all issues shown by `turbo all` one file at a time until the build passes completely.
+description: Iteratively fix all issues shown by `npx turbo all` one file at a time until the build passes completely.
 ---
 
 # Your Task
 
-Iteratively fix all issues shown by `turbo all` one file at a time until the build passes completely.
+Iteratively fix all issues shown by `npx turbo all` one file at a time until the build passes completely.
 
 ## Instructions
 
 You are orchestrating a complex multi-file fix operation. Your job is to:
 
-1. **Run `turbo all`** to identify the first failing file
+1. **Run `npx turbo all`** to identify the first failing file
 2. **Delegate to the effect-pro agent** to fix that specific file
 3. **Commit the changes** after each successful fix
-4. **Repeat** until `turbo all` completes successfully
+4. **Repeat** until `npx turbo all` completes successfully
 
 ## Critical Rules for Agents
 
@@ -32,8 +32,8 @@ This codebase enforces extremely strict functional programming rules enforced by
 
 ### Verification
 
-- Run `turbo all` repeatedly until YOUR file is no longer the source of errors (typecheck, lint, or test failures).
-- NO OTHER COMMANDS ARE PERMITTED. Only `turbo all`.
+- Run `npx turbo all` repeatedly until YOUR file is no longer the source of errors (typecheck, lint, or test failures).
+- NO OTHER COMMANDS ARE PERMITTED. Only `npx turbo all`.
 - The next file may fail - that's expected and will be handled by the next agent
 - Ensure your fixes don't break other files (watch for import changes, type changes, etc.)
 
@@ -75,7 +75,7 @@ Use the TodoWrite tool to track:
 
 ## Exit Condition
 
-Stop when `turbo all` completes with exit code 0 and shows:
+Stop when `npx turbo all` completes with exit code 0 and shows:
 
 ```
 Tasks: X successful, X total

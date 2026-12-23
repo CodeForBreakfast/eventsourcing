@@ -1,6 +1,6 @@
 {
   "$schema": "https://turborepo.org/schema.json",
-  "globalDependencies": [".mise.toml", ".tool-versions"],
+  "globalDependencies": ["package.json", "scripts/gitleaks.ts"],
   "tasks": {
     "all": {
       "dependsOn": ["ci"]
@@ -132,6 +132,7 @@
         "src/**/*.tsx",
         "**/*.test.ts",
         "**/*.spec.ts",
+        ".env.test",
         "package.json",
         "$TURBO_ROOT$/bun.lock"
       ],

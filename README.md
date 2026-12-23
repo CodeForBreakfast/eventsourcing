@@ -102,15 +102,30 @@ All packages require:
 
 ### Prerequisites
 
-- Bun
+- Bun, or Node.js with npm
 - Docker (for running tests with PostgreSQL)
 
 ### Setup
 
 ```bash
-# Install dependencies
 bun install
 ```
+
+Without Bun, run this instead. It fetches the version of Bun that `package.json` pins and installs with that:
+
+```bash
+npx --yes --allow-scripts=bun --package "$(node -p 'require("./package.json").packageManager')" -c 'npm_config_user_agent= bun install'
+```
+
+Either command installs the pinned Bun into `node_modules`, and `npx bun` runs it.
+
+The install needs lifecycle scripts to be enabled. If your npm config sets `ignore-scripts=true`, `bun install` still succeeds, but it does not install the git hooks, so nothing scans your commits for secrets. Check that the hook is there with this command, which fails if it is not:
+
+```bash
+ls "$(git rev-parse --git-path hooks)/pre-commit"
+```
+
+The pre-commit hook scans staged files with [gitleaks](https://github.com/gitleaks/gitleaks). It downloads the pinned release the first time you commit, and the commit fails if the scan cannot run.
 
 ### Running Tests
 
@@ -119,26 +134,28 @@ The test suite includes both in-memory and PostgreSQL tests. To run tests:
 1. Start the PostgreSQL database:
 
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
-2. Run tests with environment variables:
+2. Run the tests:
 
 ```bash
-TEST_PG_USERNAME=postgres TEST_PG_PASSWORD=postgres TEST_PG_DATABASE=test TEST_PG_HOST=localhost TEST_PG_PORT=5432 bun run test
+npx bun run test
 ```
+
+The tests connect with the settings in `packages/eventsourcing-store-postgres/.env.test`. Set any of its variables in your environment to override it.
 
 ### Other Commands
 
 ```bash
 # Build all packages
-bun run build
+npx bun run build
 
 # Lint code
-bun run lint
+npx bun run lint
 
 # Type check
-bun run check
+npx bun run check
 ```
 
 ## License

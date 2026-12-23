@@ -90,7 +90,7 @@ Tests must cover:
 
 The tests work by using the `eslint-disable-next-line` comment to indicate which examples should trigger the rule. Add these comments above the relevant lines in your test file.
 
-Run `turbo test --filter=eslint-effect` to check your tests have the correct expectations.
+Run `npx turbo test --filter=eslint-effect` to check your tests have the correct expectations.
 
 ### 5. Implement the Rule
 
@@ -102,7 +102,7 @@ The rule must:
 - Handle edge cases appropriately
 - Support all applicable Effect data types (Effect, Option, Array, Stream, etc.)
 
-Run `turbo test --filter=eslint-effect` frequently to ensure your implementation is correct.
+Run `npx turbo test --filter=eslint-effect` frequently to ensure your implementation is correct.
 
 ### 6. Check Off Pattern
 
@@ -116,7 +116,7 @@ Update `packages/eslint-effect/EFFECT_PATTERNS_TODO.md`:
 Verify the implementation:
 
 ```bash
-turbo test --filter=eslint-effect
+npx turbo test --filter=eslint-effect
 ```
 
 ### 8. Commit Changes

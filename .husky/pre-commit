@@ -6,8 +6,8 @@ fi
 
 # Run gitleaks to detect secrets in staged files
 echo "Running gitleaks to detect secrets in staged files..."
-mise exec -- gitleaks protect --staged --verbose
+node_modules/.bin/bun scripts/gitleaks.ts protect --staged --verbose
 
 # Run lint-staged to format and lint staged files
 echo "Running lint-staged to format and lint staged files..."
-bunx lint-staged
+node_modules/.bin/bunx lint-staged

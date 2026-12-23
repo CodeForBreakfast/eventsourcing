@@ -62,6 +62,18 @@
       "automerge": true
     }
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update the gitleaks release for each platform along with its checksum",
+      "managerFilePatterns": ["/^scripts/gitleaks\\.ts$/"],
+      "matchStrings": [
+        "tag: '(?<currentValue>v[^']+)',\\s+sha256: '(?<currentDigest>[a-f0-9]{64})'"
+      ],
+      "depNameTemplate": "gitleaks/gitleaks",
+      "datasourceTemplate": "github-release-attachments"
+    }
+  ],
   "prCreation": "immediate",
   "dependencyDashboard": {
     "enabled": true,

@@ -20,16 +20,20 @@ eventsourcing is a set of event sourcing libraries for TypeScript, built on Effe
 
 ## Setup
 
-Tool versions are pinned in the mise config. Run `mise install`, then `bun install`. Use Bun, not node or npm.
+Run `bun install` to install the dependencies, the pinned version of Bun and the git hooks. The README's Setup section gives the command for a machine without Bun, and says how to check that the hooks are installed.
+
+After that, start every command with `npx`, as in `npx bun run all`. It runs the pinned Bun, whatever version is on the PATH. Otherwise use Bun, not node or npm.
+
+Bun is pinned twice in `package.json`, in `packageManager` and in `devDependencies`, and a test fails if the two differ. gitleaks is pinned in `scripts/gitleaks.ts`, which the pre-commit hook runs.
 
 ## Building and testing
 
 Run every task through turbo:
 
-- `turbo all` runs the build, lint, tests and repository checks that CI runs. It must pass before a change is ready.
-- `turbo test --filter=<package>` runs one package's tests.
-- The PostgreSQL store's tests need the database from `docker-compose up -d`. The `TEST_PG_*` variables in `.mise.toml` point at it.
-- `bun run renovate:validate` checks `renovate.json` with Renovate's own validator. It needs Docker, and the first run pulls a large image.
+- `npx bun run all` runs the build, lint, tests and repository checks that CI runs. It must pass before a change is ready.
+- `npx turbo test --filter=<package>` runs one package's tests.
+- The PostgreSQL store's tests need the database from `docker compose up -d`. The `TEST_PG_*` variables in the package's `.env.test` point at it, and a variable set in the environment overrides them.
+- `npx bun run renovate:validate` checks `renovate.json` with Renovate's own validator. It needs Docker, and the first run pulls a large image.
 
 The `eslint-effect` lint rules and the Effect language service enforce the Effect conventions a change must follow. `bun install` patches the language service into TypeScript. Fix what they report rather than disabling them.
 

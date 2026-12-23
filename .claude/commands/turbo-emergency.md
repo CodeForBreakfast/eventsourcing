@@ -1,6 +1,6 @@
 # 🚨 TURBO EMERGENCY DIAGNOSTIC MODE 🚨
 
-**CRITICAL: `turbo all` is not reporting problems it should be finding locally.**
+**CRITICAL: `npx turbo all` is not reporting problems it should be finding locally.**
 
 ## Your Mission
 
@@ -11,16 +11,16 @@
 
 ## The Problem
 
-Agents immediately try to fix code issues that `turbo all` should find, rather than fixing why `turbo all` isn't finding them. This creates a false sense of passing when the configuration is broken.
+Agents immediately try to fix code issues that `npx turbo all` should find, rather than fixing why `npx turbo all` isn't finding them. This creates a false sense of passing when the configuration is broken.
 
 ## Step 1: Diagnose Turbo Configuration
 
 Run these diagnostic commands IN ORDER and analyze the output:
 
 ```bash
-turbo all --summarize
-turbo all --dry-run=json
-turbo all --graph
+npx turbo all --summarize
+npx turbo all --dry-run=json
+npx turbo all --graph
 ```
 
 Look for:
@@ -86,7 +86,7 @@ These MUST surface after the config is fixed.
 After fixing configuration:
 
 ```bash
-turbo all
+npx turbo all
 ```
 
 This should now PROPERLY REPORT the real issues that were being hidden.
@@ -95,7 +95,7 @@ If it still doesn't report expected failures, return to Step 1 and dig deeper.
 
 ## Success Criteria
 
-- `turbo all` now fails locally when it should
+- `npx turbo all` now fails locally when it should
 - All real code issues are now visible
 - Configuration is correct and comprehensive
 - Cache behavior is correct (not hiding problems)
