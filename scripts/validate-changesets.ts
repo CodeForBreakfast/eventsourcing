@@ -436,6 +436,9 @@ const filterDependencyOnlyPackageJsonFiles = (files: readonly string[], baseBran
     Effect.map((results) => results.filter((r) => !r.isDependencyOnly).map((r) => r.file))
   );
 
+const isNeverPublished = (file: string) =>
+  file.startsWith('bun.lock') || file.endsWith('/.env.test');
+
 const hasCodeChanges = (
   changedFiles: readonly string[],
   packages: readonly PackageInternal[],
@@ -451,7 +454,7 @@ const hasCodeChanges = (
     filterDependencyOnlyPackageJsonFiles(publishableFiles, baseBranch),
     Effect.map((filteredFiles) =>
       filteredFiles.some((file) =>
-        file.startsWith('bun.lock') ? false : codePatterns.some((pattern) => pattern.test(file))
+        isNeverPublished(file) ? false : codePatterns.some((pattern) => pattern.test(file))
       )
     )
   );
