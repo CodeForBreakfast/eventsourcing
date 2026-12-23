@@ -71,28 +71,28 @@ Each aggregate has its own projection for read models:
 bun install
 
 # Create a TODO
-bun run src/cli.ts create "Buy milk"
+npx bun run src/cli.ts create "Buy milk"
 
 # List all TODOs
-bun run src/cli.ts list
+npx bun run src/cli.ts list
 
 # Complete a TODO
-bun run src/cli.ts complete <todo-id>
+npx bun run src/cli.ts complete <todo-id>
 
 # Uncomplete a TODO
-bun run src/cli.ts uncomplete <todo-id>
+npx bun run src/cli.ts uncomplete <todo-id>
 
 # Delete a TODO
-bun run src/cli.ts delete <todo-id>
+npx bun run src/cli.ts delete <todo-id>
 
 # Show help
-bun run src/cli.ts help
+npx bun run src/cli.ts help
 ```
 
 ## Testing
 
 ```bash
-bun test
+npx bun test
 ```
 
 The tests demonstrate:
