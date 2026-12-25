@@ -76,5 +76,9 @@
     "prettier": "3.10.3",
     "turbo": "2.11.17",
     "typescript": "5.9.3"
+  },
+  "overrides": {
+    "deepmerge-ts": "8.0.3",
+    "toml": "5.0.1"
   }
 }
