@@ -16,7 +16,7 @@ services:
       retries: 5
 
   renovate-config-validator:
-    image: docker.io/renovate/renovate:45.48.4@sha256:ad7605ec4d733e974d8ae5b66bea866d3bba1ea740950600b348c6600965db79
+    image: docker.io/renovate/renovate:45.49.1@sha256:b7a5489eed2c3db651fbbd34d01595831e48e81226e1d58c8882d26d67fd0f8c
     profiles: ['tools']
     network_mode: none
     volumes:
