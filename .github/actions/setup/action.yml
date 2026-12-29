@@ -21,7 +21,7 @@ runs:
         restore-keys: ${{ runner.os }}-${{ runner.arch }}-bun-
 
     - name: Install tools
-      uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
 
     - name: Cache node modules
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
